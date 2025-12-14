@@ -19,7 +19,7 @@ export class SomeClass {
   }
   toString() {
     const { a, b, c } = this;
-    return `${a}, ${b}, ${c}`;
+    return [a, b, c].join(`, `);
   }
 };
 ```
@@ -40,7 +40,7 @@ const SomeClass = reloading(
     }
     toString() {
       const { a, b, c } = this;
-      return `${a}, ${b}, ${c}`;
+      return [a, b, c].join(`, `);
     }
   }
 );
@@ -98,7 +98,7 @@ const SomeClass = reloading(
   toString() {
     // and then include that in our toString
     const { a, b, c, d } = this;
-    return `${a}, ${b}, ${c}, ${d}`;
+    return [a, b, c, d].join(`, `);
   }
 );
 
@@ -166,6 +166,14 @@ Then all the above is advisory, do whatever you want. Just remember that bad hab
 ## Caveats
 
 There is one fairly glaring "gotcha" with this approach: ESM does not have module **un**loading, so the way reloading works us by watching your modules for changes and then loading them "as new modules" using a cache-busting query argument (remember, modules are imported from URL, not from filepath, and are _cached_ based on that URL). As such, any time a reload happens, the old module is kept in memory, and so you're going to run out of memory... well, not really, modules aren't hundreds of megabytes in memory, they're not even single megabytes in memory, so you'd need to be reloading _an incredible number of times_ before you'd even notice this problem, but it _does exist_ and it's good to be aware of, especially if you need to track down a memory leak: this module can absolutely interfere with that.
+
+## "This thing is too verbose!"
+
+You're using live-reloading. One would think you would want to know whether or not what you expect to have happen, actually happens.
+
+However, you can change the logging code by importing the `setLogger` function from the module and giving it your own logger with `.log` and `.error` functions.
+
+And even if you want to suppress the constant "module was reloaded" messages, you still want an error logger: the watcher does not care about whether or not your module is valid ESM code, but the reload code has some checks to make sure your application doesn't crash just because you saved your file with syntax errors or the like, and it _will_ yell at you.
 
 # I have thoughts!
 

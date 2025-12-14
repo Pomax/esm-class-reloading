@@ -2,6 +2,14 @@ import { watchFile } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const hotReloadInstances = {};
+let logger = console;
+
+/**
+ * Change the log handler, if you absolutely need to.
+ */
+export function setLogger({ log, error } = {}) {
+  logger = { log, error };
+}
 
 /**
  * Watch a module for changes and trigger the onChange handler when it does.
@@ -30,7 +38,7 @@ async function watch(filePath, onChange) {
   // If we're not running in production, check this file for changes every second:
   let moduleURL = `file:///${filePath}`;
   watchFile(filePath, { interval: 1000 }, async () => {
-    console.log(`Reloading module ${filePath} at ${Date.now()}`);
+    logger?.log?.(`Reloading module ${filePath} at ${Date.now()}`);
 
     try {
       // If there was a change, re-import this file as an ES module, with a "cache busting" URL
@@ -39,21 +47,21 @@ async function watch(filePath, onChange) {
       const module = await import(`${moduleURL}?ts=${Date.now()}`);
 
       // Then we log the stack so we know where this reload was set up in our code:
-      console.log(callStack);
+      logger?.log?.(callStack);
 
       // To confirm to ourselves that a module was fully loaded as a "new module" we check
       // whether it has a `LOAD_TIME` constant that it set during load, and log what that
       // value is. Because it should be very close to our reload time.
       if (module.LOAD_TIME)
-        console.log(`  Module-indicated load time is ${module.LOAD_TIME}`);
+        logger?.log?.(`  Module-indicated load time is ${module.LOAD_TIME}`);
 
       // And then we run whatever code needs to run now that the module's been reloaded.
       onChange?.(module);
     } catch (e) {
       // Never crash the server just because someone saved a file with a typo.
-      console.error(`\nWatcher could not load module: ${filePath}`);
-      console.error(callStack);
-      console.error(e);
+      logger?.error?.(`\nWatcher could not load module: ${filePath}`);
+      logger?.error?.(callStack);
+      logger?.error?.(e);
     }
   });
 }
@@ -75,7 +83,7 @@ export function reloading(meta, ClassObject) {
   // Step 3: set up hot-reloading for this class if
   //         the code is not already aware of it.
   if (!hotReloadInstances[id]) {
-    console.log(`adding hot reload for ${id}`);
+    logger?.log?.(`adding live reload for ${id}`);
     hotReloadInstances[id] = [];
     const modulePath = fileURLToPath(meta.url);
     // When the module reloads, update both the class itself and all instances.

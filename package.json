@@ -1,7 +1,7 @@
 {
-  "name": "reloading-classes",
+  "name": "esm-class-reloading",
   "version": "1.0.0",
-  "description": "Hot reloading decorator for ESM classes",
+  "description": "A live reloading decorator for ESM classes",
   "homepage": "https://github.com/Pomax/node-reloadable#readme",
   "bugs": {
     "url": "https://github.com/Pomax/node-reloadable/issues"
