@@ -149,7 +149,7 @@ export { SomeClass}
 
 We can now tell whatever tools we're using in our `"build:prod"` task to literally throw away any code blocks marked with the `devOnly` label, so the production code (a) never imports the reloading module, and (b) doesn't even have any code clues in it that suggest you might be using this module to begin with.
 
-### What if I'm just using this for toy projects?
+### "What if I'm just using this for toy projects?"
 
 Under the "if your source code changes while running in production, someone's hacking your production instance" assumption, even if you do decide to just use this module without any kind of production preprocessing pass, at the very least remember to set your `NODE_ENV` environment variable to `production`, as that will "disable" this module.
 
@@ -159,7 +159,7 @@ If `NODE_ENV` is `production`, any `reloading(import.meta, X)` will immediately 
 
 No matter which approach you're using, you should open the `index.js` file in your `node_modules/esm-class-reloading` dir, and confirm that both the `watch` and `reloading` functions start with an immediate return when `NODE_ENV` is set to `production`.
 
-### But I'm just running things locally
+### "But I'm just running things locally!"
 
 Then all the above is advisory, do whatever you want. Just remember that bad habits lead to bad code, and writing code in the assumption you're going to deploy it at some point means you're going to be in the habit of writing deploy-ready code when you do finally work on a project that is going to be used by the wider world.
 
