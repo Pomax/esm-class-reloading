@@ -1,0 +1,20 @@
+{
+  "name": "reloading-classes",
+  "version": "1.0.0",
+  "description": "Hot reloading decorator for ESM classes",
+  "homepage": "https://github.com/Pomax/node-reloadable#readme",
+  "bugs": {
+    "url": "https://github.com/Pomax/node-reloadable/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pomax/node-reloadable.git"
+  },
+  "license": "PUBLIC DOMAIN",
+  "author": "Pomax",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
