@@ -134,7 +134,7 @@ None of your code should even be importing the reload module in production, so: 
 
 Instead, allocate your class using a reassignable variable and then conditionally wrap it so that it only uses the reloading decorator in development.
 
-You can either do that with an actual "in-code conditionals" (the classic `if (process.env.ENV_VAR === .. ) { ... }` block), but a ***much better** solution is to use [labeled statements](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/label):
+You can either do that with an actual "in-code conditional" (the classic `if (process.env.ENV_VAR === ... ) { ... }` block), but a ***much better*** solution is to use [labeled statements](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/label):
 
 ```js
 let SomeClass = class { ... };
